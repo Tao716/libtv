@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LibTV 产品全景架构证据化拆解</title>
+<style>
+:root{--bg:#07111e;--panel:#101d2e;--line:#29435f;--text:#edf6ff;--muted:#9cb0c6;--fact:#20d4f3;--infer:#ffbd69;--design:#b89cff;--unknown:#ff748a;--good:#62e6a7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 82% -5%,#183857,transparent 32%),var(--bg);color:var(--text);font:14px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1540px;margin:auto;padding:36px 28px 70px}h1{font-size:34px;margin:5px 0}h2{font-size:22px;margin:34px 0 14px}h3{font-size:16px;margin:0 0 8px}.sub,.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:2px 9px;margin:2px 5px 2px 0;font-size:12px}.fact{color:var(--fact)}.infer{color:var(--infer)}.design{color:var(--design)}.unknown{color:var(--unknown)}.card{background:linear-gradient(145deg,#14243a,#0d1928);border:1px solid var(--line);border-radius:16px;padding:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.callout{border-left:4px solid var(--infer);background:#211b18;border-radius:8px;padding:14px 16px}.scroll{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1050px;background:#0c1827;border:1px solid var(--line);border-radius:14px;overflow:hidden}th,td{padding:11px 12px;vertical-align:top;text-align:left;border-right:1px solid #20364f;border-bottom:1px solid #20364f}th{background:#162940;color:#d6ebff}tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}.layers{display:grid;gap:10px}.layer{display:grid;grid-template-columns:190px 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}.layer-title{background:#172a42;padding:16px;font-weight:700}.components{display:flex;gap:9px;flex-wrap:wrap;padding:12px;background:#0d1928}.component{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#122136}.component.f{border-left:4px solid var(--fact)}.component.i{border-left:4px dashed var(--infer)}.component.d{border-left:4px dotted var(--design)}.flow{display:grid;grid-template-columns:repeat(6,minmax(160px,1fr));gap:26px;overflow:auto}.node{position:relative;min-width:160px;border:1px solid var(--line);border-radius:13px;padding:13px;background:#112136}.node:after{content:"→";position:absolute;right:-21px;top:40%;color:#667f9b;font-size:18px}.node:last-child:after{display:none}.mermaid-src{white-space:pre;overflow:auto;background:#050c15;border:1px solid var(--line);border-radius:14px;padding:16px;color:#c9ddf1;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}.risk-high{border-left:4px solid var(--unknown)}.risk-med{border-left:4px solid var(--infer)}.trace{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.foot{margin-top:30px;color:var(--muted);font-size:12px}@media(max-width:900px){main{padding:24px 14px}.grid2,.grid3,.grid4,.trace{grid-template-columns:1fr}.layer{grid-template-columns:1fr}.layer-title{padding:10px 14px}}
+</style></head><body><main>
+<header><span class="tag fact">阶段 3 · 产品全景架构</span><span class="tag">证据边界内建模</span><h1>LibTV AI 创作产品：As‑Is / 推断 / To‑Be</h1><p class="sub">输入材料：截图 S01、阶段 1 用户旅程报告、阶段 2 Agent 契约报告。证据日期线索：2026-08-18。</p></header>
+
+<h2>1. 一句话执行摘要</h2><p class="callout"><b>当前只能确认“AI 创作门户层”：</b>首页汇集新建入口、项目摘要、模型/功能目录与商业入口；从需求进入到 Agent 编排、工具执行、资产落库、状态一致性和完成校验的整条运行架构均缺少直接证据，因此 To‑Be 的首要目标是建立统一工作流状态、稳定资产引用、计费幂等与可验证完成门。</p>
+
+<h2>2. 证据来源与缺口</h2><section class="grid3"><div class="card"><h3 class="fact">页面证据</h3><p>R001 首页导航；R002 两个新建入口；R003 四个能力卡片；R004 Seedance 横幅；R005 两个最近项目；R006 账户/积分/会员区域。</p></div><div class="card"><h3 class="fact">既有分析材料</h3><p>用户旅程 E001–E012；Agent 契约 A001–A007。它们都追溯到同一截图，不构成额外运行证据。</p></div><div class="card"><h3 class="unknown">主要缺口</h3><p>无聊天、表单、画布、任务、工具结果、生成资产、历史版本、错误、重试、扣费流水、项目详情或官方架构资料。</p></div></section>
+
+<h2>3. 核心功能域</h2><div class="scroll"><table><thead><tr><th>功能域</th><th>当前可见能力</th><th>证据等级</th><th>证据</th><th>仍缺什么</th></tr></thead><tbody>
+<tr><td>入口与导航</td><td>首页、项目、LibTV Agent、新建项目、新建画布创作</td><td><span class="fact">【已确认】</span></td><td>R001、R002</td><td>入口后的工作区与对象层级</td></tr>
+<tr><td>项目</td><td>最近项目摘要：两个“未命名”、日期 2026-08-18</td><td><span class="fact">【已确认】</span></td><td>R005</td><td>详情、状态、版本、资产、权限</td></tr>
+<tr><td>模型与创作能力</td><td>Seedance 2.5、Minimax H3、导演台、逐帧拉片；横幅宣传六项能力</td><td><span class="fact">【已确认入口】</span></td><td>R003、R004</td><td>调用契约、路由、限制、执行结果</td></tr>
+<tr><td>账号与商业化</td><td>积分超市、会员入口、闪电图标“100”</td><td><span class="fact">【已确认 UI】</span></td><td>R006</td><td>身份、权限、单位、冻结/扣费/返还</td></tr>
+<tr><td>Agent/编排、剧本、角色、场景、道具、分镜、音频、预览剪辑、资产库、发布</td><td>无运行证据；横幅词语不能证明功能域完整实现</td><td><span class="unknown">【尚未确认】</span></td><td>R007</td><td>端到端操作与状态材料</td></tr>
+</tbody></table></div>
+
+<h2>4. 五条端到端功能流转</h2><div class="scroll"><table><thead><tr><th>流</th><th>起点</th><th>已确认段</th><th>缺失段</th><th>To‑Be 设计目标</th></tr></thead><tbody>
+<tr><td>用户交互流</td><td>首页</td><td>看见并选择入口</td><td>输入→确认→修改→中断→完成</td><td>统一确认门和可恢复交互</td></tr>
+<tr><td>Agent 控制流</td><td>LibTV Agent 导航</td><td>只有名称</td><td>触发→判断→计划→停止→交接</td><td>显式 AgentRun 与工作流状态</td></tr>
+<tr><td>工具调用流</td><td>能力目录</td><td>只有入口/宣传</td><td>调用→结果→失败→重试</td><td>幂等 ToolCall、可观察错误与重试策略</td></tr>
+<tr><td>数据/上下文流</td><td>项目卡片</td><td>摘要可见</td><td>上下文读写、版本、依赖失效</td><td>统一项目状态源与版本化引用</td></tr>
+<tr><td>图像/视频/音频资产流</td><td>能力入口</td><td>无资产证据</td><td>生成→校验→预览→复用→发布</td><td>Asset/AssetVersion、血缘、质量门与权限</td></tr>
+</tbody></table></div>
+
+<h2>5. 九层产品分层架构</h2><p><span class="tag fact">实线左边框：已确认</span><span class="tag infer">虚线左边框：合理推断</span><span class="tag design">点线左边框：建议设计</span></p>
+<div class="layers">
+<div class="layer"><div class="layer-title">1 用户渠道</div><div class="components"><span class="component f">Web 首页 R001</span><span class="component i">项目工作区【推断】</span><span class="component i">Agent 会话【推断】</span></div></div>
+<div class="layer"><div class="layer-title">2 交互工作台</div><div class="components"><span class="component f">导航/横幅/卡片 R001–R005</span><span class="component d">需求表单与确认门【建议】</span><span class="component d">画布/预览/版本差异【建议】</span></div></div>
+<div class="layer"><div class="layer-title">3 产品应用</div><div class="components"><span class="component f">项目摘要展示 R005</span><span class="component f">商业入口 R006</span><span class="component d">项目/资产/发布/计费域【建议】</span></div></div>
+<div class="layer"><div class="layer-title">4 Agent / 编排</div><div class="components"><span class="component f">“LibTV Agent”名称 R001</span><span class="component i">Agent 运行层【推断】</span><span class="component d">Workflow 状态机/确认门/失效传播【建议】</span></div></div>
+<div class="layer"><div class="layer-title">5 工具服务</div><div class="components"><span class="component f">能力目录 R003/R004</span><span class="component i">生成/分析工具【推断】</span><span class="component d">幂等调用/重试/质量校验【建议】</span></div></div>
+<div class="layer"><div class="layer-title">6 模型接入与路由</div><div class="components"><span class="component f">模型名称：Seedance 2.5 / Minimax H3 R003</span><span class="component i">模型适配层【推断】</span><span class="component d">能力注册/策略路由/回退【建议】</span></div></div>
+<div class="layer"><div class="layer-title">7 上下文与数据</div><div class="components"><span class="component f">项目摘要 R005</span><span class="component d">ProjectConfig/WorkflowState/AssetContext【分析模板】</span><span class="component d">版本与稳定引用【建议】</span></div></div>
+<div class="layer"><div class="layer-title">8 知识与公共资产</div><div class="components"><span class="component f">首页能力宣传 R004</span><span class="component d">模板/模型限制/安全与版权规则【建议】</span><span class="component d">公共/私有隔离【建议】</span></div></div>
+<div class="layer"><div class="layer-title">9 基础设施与治理</div><div class="components"><span class="component d">任务执行/事件/对象存储/CDN【建议能力，非选型事实】</span><span class="component d">追踪/审计/租户隔离/成本治理【建议】</span></div></div>
+</div>
+
+<h2>6. Agent、工具与上下文关系</h2><div class="card"><div class="flow"><div class="node"><b>用户入口</b><br><span class="fact">已确认</span><br>R001/R002</div><div class="node"><b>LibTV Agent</b><br><span class="unknown">仅名称可见</span></div><div class="node"><b>工作流/判断</b><br><span class="design">建议显式状态机</span></div><div class="node"><b>能力工具</b><br><span class="fact">目录已确认</span><br>执行未知</div><div class="node"><b>资产与上下文</b><br><span class="design">建议版本化写入</span></div><div class="node"><b>确认/交接</b><br><span class="design">建议三方完成门</span></div></div></div>
+
+<h2>7. 全局上下文架构</h2><div class="scroll"><table><thead><tr><th>对象</th><th>定位</th><th>证据</th><th>建议最小职责</th><th>隔离/版本</th></tr></thead><tbody>
+<tr><td>UserContext</td><td>分析模板</td><td>仅见会员/疑似余额 UI，R006</td><td>身份、权限、语言、套餐引用；敏感字段最小化</td><td>租户隔离</td></tr>
+<tr><td>ProjectConfig</td><td>分析模板</td><td>项目摘要 R005</td><td>项目目标、规格、选择的能力、版本</td><td>项目级版本</td></tr>
+<tr><td>WorkflowState</td><td>建议核心事实源</td><td>当前无任务状态，R007</td><td>阶段、确认门、依赖、失败、中断、完成</td><td>乐观并发/事件审计</td></tr>
+<tr><td>AssetContext</td><td>建议核心对象</td><td>当前无资产，R007</td><td>稳定 ID、类型、版本、血缘、状态、权限</td><td>AssetVersion 不覆盖旧版</td></tr>
+<tr><td>BillingContext</td><td>建议强制层</td><td>仅“100”与商业入口 R006</td><td>预估、冻结、结算、返还、幂等键</td><td>不可由 Agent 自报替代账本</td></tr>
+<tr><td>EvaluationContext</td><td>建议质量层</td><td>无证据 R007</td><td>时长、风格、音画同步、安全、人工确认</td><td>绑定资产版本</td></tr>
+</tbody></table></div>
+
+<h2>8. 知识与公共资产架构</h2><section class="grid3"><div class="card"><h3>项目私有数据</h3><p><span class="design">【建议】</span>需求、脚本、角色参考、素材、资产、反馈默认项目/租户隔离；稳定引用跨分镜复用，修改需触发依赖失效。</p></div><div class="card"><h3>平台公共知识</h3><p><span class="design">【建议】</span>模型能力限制、镜头/剪辑规则、提示模板、安全版权与计费规则需要版本、有效期和发布审批。</p></div><div class="card"><h3>反馈沉淀</h3><p><span class="design">【建议】</span>项目反馈默认不进入公共资产；只有经授权、去标识和治理后才能聚合用于评测或改进。</p></div></section>
+
+<h2>9. 模型接入与路由</h2><div class="scroll"><table><thead><tr><th>组件</th><th>As‑Is</th><th>To‑Be 所需能力</th><th>强制策略</th></tr></thead><tbody>
+<tr><td>能力目录</td><td><span class="fact">模型/功能名称可见 R003</span></td><td>声明输入/输出模态、限制、成本、区域、版本与可用性</td><td>能力变化后自动使旧规则待复核</td></tr>
+<tr><td>模型适配</td><td><span class="unknown">未知</span></td><td>规范化请求、响应、错误、用量与资产引用</td><td>敏感信息过滤、超时、取消</td></tr>
+<tr><td>策略路由</td><td><span class="unknown">未知</span></td><td>按质量/时长/成本/权限选择，支持显式用户选择</td><td>路由理由可审计，不宣称隐藏思维链</td></tr>
+<tr><td>回退与评测</td><td><span class="unknown">未知</span></td><td>失败分类、可重试性、候选回退、自动与人工质量门</td><td>避免重复扣费和隐式降质</td></tr>
+</tbody></table></div>
+
+<h2>10. 底层架构选型表（能力要求，不猜厂商）</h2><div class="scroll"><table><thead><tr><th>领域</th><th>所需能力</th><th>推荐设计</th><th>当前实现</th></tr></thead><tbody>
+<tr><td>前端</td><td>工作台、实时状态、取消、版本对比</td><td>组件化客户端 + 状态订阅；断线恢复</td><td>未知</td></tr><tr><td>编排/状态机</td><td>长任务、确认门、依赖失效</td><td>持久化 Workflow/Task 状态；事件驱动推进</td><td>未知</td></tr><tr><td>异步任务/队列</td><td>取消、优先级、重试、幂等</td><td>任务 ID + 幂等键 + 租约/心跳；中断传播</td><td>未知</td></tr><tr><td>模型网关</td><td>多模型适配、路由、限额</td><td>版本化能力注册、统一错误与用量</td><td>未知</td></tr><tr><td>业务数据</td><td>项目、状态、账单、血缘</td><td>事务性事实源；状态变更审计</td><td>未知</td></tr><tr><td>资产存储/CDN</td><td>大文件、版本、签名访问</td><td>对象存储能力 + 内容哈希 + 私有访问控制</td><td>未知</td></tr><tr><td>计费</td><td>预估、冻结、结算、返还</td><td>独立账本、幂等记录、任务关联</td><td>未知</td></tr><tr><td>治理</td><td>安全、版权、追踪、租户隔离</td><td>策略强制层、全链路 trace、访问审计</td><td>未知</td></tr>
+</tbody></table></div>
+
+<h2>11. 候选数据实体与 Mermaid ER 图</h2><p class="muted">实体名均为【分析模板/建议设计】，不是已发现数据库表。仅保留支撑可见入口和完整创作闭环所需的最小集合。</p>
+<pre class="mermaid-src">erDiagram
+  USER ||--o{ PROJECT : owns
+  USER ||--o{ BILLING_RECORD : charged
+  PROJECT ||--o{ CONVERSATION : contains
+  PROJECT ||--o{ WORKFLOW : runs
+  PROJECT ||--o{ ASSET : stores
+  CONVERSATION ||--o{ AGENT_RUN : triggers
+  WORKFLOW ||--o{ TASK : decomposes
+  AGENT_RUN ||--o{ TOOL_CALL : invokes
+  TASK ||--o{ TOOL_CALL : executes
+  TOOL_CALL ||--o{ MODEL_INVOCATION : maps_to
+  ASSET ||--|{ ASSET_VERSION : versions
+  TASK ||--o{ ASSET_VERSION : produces
+  WORKFLOW ||--o{ USER_CONFIRMATION : gates
+  TASK ||--o{ ERROR : records
+  MODEL_INVOCATION ||--o{ BILLING_RECORD : settles
+  ASSET_VERSION ||--o{ FEEDBACK : receives
+  PROJECT { string id "建议稳定ID" string name "页面仅见未命名" }
+  WORKFLOW { string id string status string version }
+  TASK { string id string status string idempotency_key }
+  ASSET { string id string type string visibility }
+  ASSET_VERSION { string id string parent_version string lineage }
+  BILLING_RECORD { string id string state string idempotency_key }</pre>
+
+<h2>12. 端到端 Mermaid 时序图</h2><pre class="mermaid-src">sequenceDiagram
+  actor U as 用户
+  participant UI as 交互工作台
+  participant WF as Workflow状态机
+  participant AG as Agent运行
+  participant TG as 工具/模型网关
+  participant AS as 资产与上下文
+  participant BL as 计费账本
+  U->>UI: 选择新建/最近项目（已确认入口 R002/R005）
+  UI-->>U: 展示后续表单（尚未确认）
+  U->>UI: 提交需求并确认（建议确认门）
+  UI->>WF: 创建工作流 + 幂等键（建议）
+  WF->>BL: 预估并冻结额度（建议）
+  BL-->>WF: 充足 / 不足
+  alt 余额充足
+    WF->>AG: 启动 AgentRun（尚未确认当前存在）
+    AG->>TG: 调用能力（建议统一契约）
+    TG-->>AG: 结果 / 可分类错误
+    AG->>AS: 写入资产版本 + 血缘
+    AS-->>WF: 资产已持久化
+    WF->>BL: 结算或返还
+    WF-->>UI: 状态 + 预览 + 修改入口
+    U->>UI: 满意 / 修改 / 中断
+  else 余额不足
+    WF-->>UI: 不扣费并提供充值/降级/中断
+  end
+  Note over UI,AS: 完成门 = 工具成功 + 状态完成 + 资产可读取 + 必要质量/用户确认</pre>
+
+<h2>13. 产品全景架构主图</h2><div class="card"><div class="layers">
+<div class="layer"><div class="layer-title">用户与界面</div><div class="components"><span class="component f">首页/导航</span><span class="component f">新建与最近项目</span><span class="component d">表单/聊天/画布/预览</span></div></div>
+<div class="layer"><div class="layer-title">业务与控制</div><div class="components"><span class="component f">项目摘要/商业入口</span><span class="component d">Project/Workflow/Confirmation</span><span class="component d">AgentRun/Task/状态冲突检测</span></div></div>
+<div class="layer"><div class="layer-title">工具与模型</div><div class="components"><span class="component f">Seedance/Minimax/导演台/逐帧拉片目录</span><span class="component d">工具契约/模型适配/策略路由/质量评测</span></div></div>
+<div class="layer"><div class="layer-title">数据与资产</div><div class="components"><span class="component f">最近项目可见摘要</span><span class="component d">上下文事实源/AssetVersion/血缘/账本</span><span class="component d">公共知识与私有资产隔离</span></div></div>
+<div class="layer"><div class="layer-title">运行与治理</div><div class="components"><span class="component d">异步任务/取消/幂等重试</span><span class="component d">安全/版权/权限/审计</span><span class="component d">追踪/成本/模型变化治理</span></div></div>
+</div><p class="muted">流向：界面提交 → 工作流确认与额度冻结 → Agent/工具/模型执行 → 资产版本化写入 → 状态与账本结算 → 预览/修改/完成。除首页入口和目录外均为建议能力。</p></div>
+
+<h2>14. 当前架构 As‑Is</h2><section class="grid2"><div class="card"><h3 class="fact">已确认</h3><ul><li>统一首页入口与导航。</li><li>项目摘要展示。</li><li>模型/功能发现入口。</li><li>会员、积分与疑似余额 UI。</li><li>LibTV Agent 具名导航。</li></ul></div><div class="card"><h3 class="unknown">不能确认</h3><ul><li>是否存在可运行 Agent 与工作流编排。</li><li>是否有任务状态、资产版本与稳定引用。</li><li>模型如何路由及工具是否幂等。</li><li>计费冻结、失败返还和完成门。</li><li>安全、版权、追踪和租户隔离。</li></ul></div></section>
+
+<h2>15. 建议架构 To‑Be</h2><section class="grid4"><div class="card"><h3>统一状态事实源</h3><p>Workflow/Task/Asset/Billing 分层状态，任何“完成”必须引用实际资产与校验结果。</p></div><div class="card"><h3>版本化资产血缘</h3><p>稳定 Asset ID + 不可覆盖版本；上游修改标记下游过期并支持局部重算。</p></div><div class="card"><h3>可恢复执行</h3><p>幂等任务、分类重试、取消传播、心跳与断点；避免中断后后台继续。</p></div><div class="card"><h3>强制治理平面</h3><p>额度冻结/结算、权限隔离、安全版权、全链路追踪和模型能力版本化。</p></div></section>
+
+<h2>16. 关键风险</h2><section class="grid3">
+<div class="card risk-high"><b>高：完成状态不可验证</b><br>无聊天、任务或资产证据，无法排除“口头完成但工具未完成”或“资产成功但上下文未写”。</div><div class="card risk-high"><b>高：计费一致性未知</b><br>余额 UI 可见但单位与机制未知；重复重试可能造成重复扣费。</div><div class="card risk-high"><b>高：私有资产隔离未知</b><br>项目资产与公共知识边界不可见，存在越权或泄漏风险待证。</div>
+<div class="card risk-med"><b>中：聊天/画布冲突</b><br>两者均未见；建议统一 WorkflowState 并显示冲突。</div><div class="card risk-med"><b>中：依赖失效缺失</b><br>上游需求修改后，下游脚本/分镜/资产是否失效未知。</div><div class="card risk-med"><b>中：质量门缺失</b><br>时长、风格、音画同步、安全与人工确认均无证据。</div>
+<div class="card risk-med"><b>中：中断传播未知</b><br>用户退出后后台是否继续与继续扣费未知。</div><div class="card risk-med"><b>中：公共知识过期</b><br>模型能力变化后，限制和路由规则是否同步未知。</div><div class="card risk-med"><b>中：首页对象辨识</b><br>两个同名项目缺缩略图和状态，容易恢复错误项目。</div></section>
+
+<h2>17. 架构组件—证据追溯</h2><div class="scroll"><table><thead><tr><th>组件</th><th>理由</th><th>证据</th><th>等级</th><th>置信度</th></tr></thead><tbody>
+<tr><td>Web 首页/导航</td><td>截图直接可见</td><td>R001/R002</td><td><span class="fact">已确认</span></td><td>高</td></tr><tr><td>项目摘要组件</td><td>两个最近项目卡片</td><td>R005</td><td><span class="fact">已确认</span></td><td>高</td></tr><tr><td>能力目录</td><td>四卡片与横幅</td><td>R003/R004</td><td><span class="fact">已确认入口</span></td><td>高</td></tr><tr><td>Agent 运行层</td><td>存在具名入口，但无运行材料</td><td>R001/A001</td><td><span class="infer">合理推断</span></td><td>低</td></tr><tr><td>项目持久化能力</td><td>跨页面展示最近项目通常需要持久状态</td><td>R005</td><td><span class="infer">合理推断</span></td><td>中；实现形态未知</td></tr><tr><td>模型适配/路由</td><td>多模型入口需要统一能力描述</td><td>R003</td><td><span class="infer">合理推断</span></td><td>低；当前实现未知</td></tr><tr><td>Workflow/Task/AssetVersion</td><td>支撑长任务、一致性、修改与恢复</td><td>风险分析</td><td><span class="design">建议设计</span></td><td>设计置信度高</td></tr><tr><td>独立计费账本</td><td>避免冻结/重试/返还不一致</td><td>R006 + 风险分析</td><td><span class="design">建议设计</span></td><td>设计置信度高</td></tr><tr><td>安全/版权/租户隔离</td><td>AI 资产系统治理必需</td><td>无当前证据</td><td><span class="design">建议设计</span></td><td>设计置信度高</td></tr>
+</tbody></table></div>
+
+<h2>18. 仍无法确认的问题</h2><ol class="card"><li>“新建项目”和“新建画布创作”是否创建同一种实体，何时持久化？</li><li>LibTV Agent 是否真实参与创作工作流，其输入、判断、工具和停止条件是什么？</li><li>Seedance、Minimax、导演台、逐帧拉片是页面直连能力还是由编排层调用？</li><li>任务、资产、版本与项目上下文的唯一事实源在哪里，如何处理冲突？</li><li>生成任务如何取消、超时、重试、局部重算和恢复？</li><li>“100”的单位是什么；何时预估、冻结、扣减、结算或返还？</li><li>完成是否同时验证工具结果、任务状态、资产可读性、质量门和用户确认？</li><li>项目私有素材如何授权、隔离、删除和避免进入公共知识？</li><li>模型能力、价格与限制变化后，路由和规则如何版本化更新？</li><li>能否提供一次正常、一次纠偏、一次失败/余额不足的完整录屏以验证架构？</li></ol>
+
+<h2>证据索引</h2><div class="trace"><div class="card"><b>R001</b> S01 首页导航：首页、项目、LibTV Agent 等。</div><div class="card"><b>R002</b> S01 “新建项目”“新建画布创作”。</div><div class="card"><b>R003</b> S01 Seedance 2.5、Minimax H3、导演台、逐帧拉片卡片。</div><div class="card"><b>R004</b> S01 Seedance 2.5 功能横幅及宣传能力。</div><div class="card"><b>R005</b> S01 两个“未命名”最近项目及日期。</div><div class="card"><b>R006</b> S01 积分超市、会员入口、闪电“100”。</div><div class="card"><b>R007</b> 材料缺口：无运行、资产、状态、错误、版本与计费流水证据。</div></div>
+<p class="foot">边界声明：所有候选实体与 To‑Be 组件均为分析模板或建议设计，不代表 LibTV 当前数据库表、服务或基础设施。未猜测后端语言、云厂商、队列、中间件、数据库、模型路由或隐藏 System Prompt。生成日期：2026-08-18。</p>
+</main></body></html>
